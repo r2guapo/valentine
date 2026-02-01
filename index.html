@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6ee, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: min(420px, 92vw);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 30px 25px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25px;
+      color: #ff2e63;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin-top: 10px;
+      margin-bottom: 18px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .btns {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      height: 55px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-weight: 600;
+    }
+
+    #yesBtn {
+      background: #ff2e63;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255, 46, 99, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #252a34;
+      color: white;
+      position: fixed; /* fixed so it can move freely */
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+    }
+
+    .msg {
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+      min-height: 24px;
+    }
+
+    .submsg {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #666;
+      min-height: 18px;
+    }
+
+    /* Cute tip */
+    .tip {
+      display: inline-block;
+      margin: 14px 0 10px;
+      font-size: 13px;
+      color: #666;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 46, 99, 0.08);
+      border: 1px solid rgba(255, 46, 99, 0.12);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.85;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Spotify box */
+    .musicBox {
+      margin-top: 6px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Princess Maxie, will you be my Valentine? 💘</h1>
+    <p>I just wanted to ask you properly… because you matter to me.</p>
+
+    <div class="btns">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😅</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+    <div class="submsg" id="submsg"></div>
+
+    <div class="tip">✨ Press play for our song…</div>
+
+    <div class="musicBox" title="Press play for our song… 💗">
+      <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/1Q7EgiMOuwDcB0PJC6AzON?utm_source=generator"
+        width="100%" height="152" frameBorder="0" allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="note">“Best Part” 🎶</div>
+
+    <!-- Optional background instrumental -->
+    <audio id="bgMusic" autoplay loop>
+      <!-- Example: <source src="bgmusic.mp3" type="audio/mp3"> -->
+    </audio>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const msg = document.getElementById("msg");
+    const submsg = document.getElementById("submsg");
+
+    const noLines = [
+      "Hmm… think again 😏",
+      "Are you teasing me? 😜",
+      "Not so fast, Princess 😅",
+      "I knew you’d try to say no 😭",
+      "You can’t resist forever 😏"
+    ];
+    let noCount = 0;
+
+    yesBtn.addEventListener("click", () => {
+      msg.innerHTML = "YAYYY 😭💖";
+      submsg.innerHTML = "Okay… you just made my day 🥺💘";
+      noBtn.style.display = "none";
+      yesBtn.innerHTML = "Thank you 💗";
+      createConfettiHearts();
+    });
+
+    function moveNoBtn() {
+      const padding = 20;
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      msg.innerHTML = noLines[Math.min(noCount, noLines.length - 1)];
+      submsg.innerHTML = "Take your time… but I know you want to 😌";
+      noCount++;
+    }
+
+    // Desktop hover
+    noBtn.addEventListener("mouseover", moveNoBtn);
+
+    // Mobile tap
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoBtn();
+    });
+
+    // Floating hearts
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      heart.style.fontSize = (14 + Math.random() * 22) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(spawnHeart, 350);
+
+    function createConfettiHearts() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(spawnHeart, i * 50);
+      }
+    }
+  </script>
+</body>
+</html>
